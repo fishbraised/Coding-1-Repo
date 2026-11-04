@@ -1,8 +1,16 @@
 import express from "express";
-import getBooks from "../controllers/getBooks.js";
+import getAllBooks from "../controllers/getAllBooks.js";
+import getBookById from "../controllers/getBookById.js";
+import createBook from "../controllers/createBook.js";
+import updateBook from "../controllers/updateBook.js";
+import deleteBook from "../controllers/deleteBook.js";
 
 const booksRouter = express.Router();
 
-booksRouter.get("/", getBooks);
+booksRouter.get("/", getAllBooks);
+booksRouter.get("/:id", getBookById);
+booksRouter.post("/", createBook);
+booksRouter.put("/:id", updateBook);
+booksRouter.delete("/:id", deleteBook);
 
 export default booksRouter;

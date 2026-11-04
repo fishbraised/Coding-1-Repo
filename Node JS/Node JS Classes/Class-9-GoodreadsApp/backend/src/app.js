@@ -1,26 +1,26 @@
 import express from "express";
-import db from "./config/db.js";
 import booksRouter from "./routes/booksRoutes.js";
+import authorsRouter from "./routes/authorsRoutes.js";
+import db from "./config/db.js";
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT;
 
-// Does process.env.PORT require .env and dotenv to exist?
-
+app.use(express.json());
 app.use("/books", booksRouter);
+app.use("/authors", authorsRouter);
+
+// const testFunction = () => {
+//   const connection = db.getConnection();
+//   if (connection) {
+//     console.log("Database connection successful");
+//   } else {
+//     console.error("Database connection failed");
+//   }
+// };
+
+// testFunction();
 
 app.listen(port, () => {
   console.log(`Server running on port:${port}...`);
 });
-
-// const testDBConnection = async () => {
-//   try {
-//     const connection = await db.getConnection();
-//     console.log("MySQL connected successfully...");
-
-//     connection.release();
-//   } catch (err) {
-//     console.log("MySQL connection failed...", err.message);
-//   }
-// };
-// testDBConnection();

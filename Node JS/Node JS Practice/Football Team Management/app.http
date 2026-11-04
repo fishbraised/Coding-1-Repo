@@ -1,0 +1,15 @@
+GET http://localhost:3000/players/
+###
+
+POST http://localhost:3000/players/
+Content-Type: application/json
+
+{
+  "player_name": "John Doe",
+  "jersey_number": 10,
+  "position": "Forward"
+}
+###
+
+GET http://localhost:3000/players/100
+###

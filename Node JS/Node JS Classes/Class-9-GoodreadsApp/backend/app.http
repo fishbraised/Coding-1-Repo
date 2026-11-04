@@ -1,1 +1,51 @@
-GET http://localhost:3000/books/
+GET http://localhost:3000/books
+###
+
+GET http://localhost:3000/books/3
+###
+
+GET http://localhost:3000/authors
+###
+
+GET http://localhost:3000/authors/1/books
+###
+
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+    "title": "Hello Kitty",
+    "author_id": 1,
+    "rating": 4.8,
+    "ratings_count": 100,
+    "reviews_count": 25,
+    "description": "A fantasy adventure.",
+    "pages_count": 1178,
+    "date_of_publication": "1954-07-29",
+    "language": "English",
+    "price": 19.99,
+    "available_at": "Example Store"
+}
+###
+
+
+PUT http://localhost:3000/books/100
+Content-Type: application/json
+
+{
+    "title": "Hello Kitty - The Advenure Continues 2",
+    "author_id": 1,
+    "rating": 4.9,
+    "ratings_count": 150,
+    "reviews_count": 30,
+    "description": "The sequel to the beloved classic.",
+    "pages_count": 1200,
+    "date_of_publication": "1955-07-29",
+    "language": "English",
+    "price": 24.99,
+    "available_at": "Example Store"
+}
+###
+
+DELETE http://localhost:3000/books/12
+###
