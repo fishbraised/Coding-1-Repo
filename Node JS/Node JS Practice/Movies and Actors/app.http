@@ -1,0 +1,57 @@
+GET http://localhost:3000/films/
+###
+POST http://localhost:3000/films/
+Content-Type: application/json
+
+{
+  "title": "Inception",
+  "description": "A mind-bending thriller about dreams within dreams.",
+  "releaseYear": 2010,
+  "languageId": 1,
+  "originalLanguageId": null,
+  "rentalDuration": 7,
+  "rentalRate": 4.99,
+  "length": 148,
+  "replacementCost": 19.99,
+  "rating": "PG-13",
+  "specialFeatures": ["Behind the Scenes", "Deleted Scenes"],
+  "lastUpdate": "2006-02-15 05:03:42"
+}
+###
+
+GET http://localhost:3000/films/1
+###
+
+PUT http://localhost:3000/films/1
+Content-Type: application/json
+
+{
+  "title": "Inception Part 2",
+  "description": "A mind-bending thriller about dreams within dreams.",
+  "releaseYear": 2010,
+  "languageId": 1,
+  "originalLanguageId": null,
+  "rentalDuration": 7,
+  "rentalRate": 4.99,
+  "length": 148,
+  "replacementCost": 19.99,
+  "rating": "PG-13",
+  "specialFeatures": ["Behind the Scenes", "Deleted Scenes"],
+  "lastUpdate": "2006-02-15 05:03:42"
+}
+###
+
+DELETE http://localhost:3000/films/1
+###
+
+GET http://localhost:3000/actors
+###
+
+GET http://localhost:3000/actors/1/films
+###
+
+GET http://localhost:3000/films/2/actors
+###
+
+GET http://localhost:3000/actors/film-count
+###
