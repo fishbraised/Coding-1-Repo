@@ -4,10 +4,16 @@ GET http://localhost:3000/books
 GET http://localhost:3000/books/3
 ###
 
+GET http://localhost:3000/books/statistics
+###
+
 GET http://localhost:3000/authors
 ###
 
 GET http://localhost:3000/authors/1/books
+###
+
+GET http://localhost:3000/authors/statistics
 ###
 
 POST http://localhost:3000/books
@@ -15,8 +21,8 @@ Content-Type: application/json
 
 {
     "title": "Goodbye Kitty",
-    "author_id": 5,
-    "rating": 4.8,
+    "author_id": "a",
+    "rating": "a",
     "ratings_count": 100,
     "reviews_count": 25,
     "description": "A fantasy adventure.",
@@ -29,12 +35,12 @@ Content-Type: application/json
 ###
 
 
-PUT http://localhost:3000/books/5
+PUT http://localhost:3000/books/2
 Content-Type: application/json
 
 {
-    "title": "Hello Kity - The Advenure Continues 2",
-    "author_id": 9,
+    "title": "Hello Kity - The Advenure Continddes 2",
+    "author_id": 1,
     "rating": 4.9,
     "ratings_count": 150,
     "reviews_count": 30,
@@ -45,6 +51,7 @@ Content-Type: application/json
     "price": 24.99,
     "available_at": "Example Store"
 }
+
 ###
 
 DELETE http://localhost:3000/books/12

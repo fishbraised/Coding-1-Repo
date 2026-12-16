@@ -1,7 +1,6 @@
 import db from "../config/db.js";
-import bookValidations from "../utils/bookValidations.js";
 
-const updateBook = async (req, res) => {
+const updateBook = async (req, res, next) => {
   try {
     const {
       title,
@@ -72,8 +71,7 @@ const updateBook = async (req, res) => {
     res.json({ message: `book updated with id: ${id}` });
     console.log("result: ", result);
   } catch (err) {
-    res.status(500).json({ error: "Database Error" });
-    console.error("Error connecting to the database:", err);
+    next(err);
   }
 };
 

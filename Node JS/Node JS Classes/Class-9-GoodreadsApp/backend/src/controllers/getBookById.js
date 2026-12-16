@@ -1,20 +1,20 @@
 import db from "../config/db.js";
+import appError from "../utils/appError.js";
 
-const getBookById = async (req, res) => {
+const getBookById = async (req, res, next) => {
   try {
     const { id } = req.params;
     const [books] = await db.execute(`SELECT * FROM books WHERE book_id = ?`, [
       id,
     ]);
     if (books.length === 0) {
-      return res.status(404).json({ error: "Book Not Found" });
+      return next(new appError("Book not found", 404));
     }
 
     res.json(books[0]);
     console.log("books retrieved: ", books);
   } catch (err) {
-    res.status(500).json({ error: "Database Error" });
-    console.error("Error connecting to the database:", err);
+    next(err);
   }
 };
 

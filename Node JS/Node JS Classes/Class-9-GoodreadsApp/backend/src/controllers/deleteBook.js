@@ -1,6 +1,6 @@
 import db from "../config/db.js";
 
-const deleteBook = async (req, res) => {
+const deleteBook = async (req, res, next) => {
   const { id } = req.params;
 
   try {
@@ -18,8 +18,7 @@ const deleteBook = async (req, res) => {
     res.json({ message: `book deleted with id: ${id}` });
     console.log("result: ", result);
   } catch (err) {
-    res.status(500).json({ error: "Database Error" });
-    console.error("Error connecting to the database:", err);
+    next(err);
   }
 };
 

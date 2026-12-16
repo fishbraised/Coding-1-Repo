@@ -3,7 +3,7 @@ import { moviesRouter } from "./routes/moviesRouter.js";
 import { testRouter } from "./routes/testRouter.js";
 
 const App = express();
-const PORT = 3000;
+const PORT = 3500;
 
 App.use((req, res, next) => {
   console.log(
@@ -29,6 +29,18 @@ App.get("/", (req, res) => {
   console.log("Response sent");
   res.send("Hello from Express!");
 });
+
+App.use((req, res, next) => {
+  console.log("Global middleware 3");
+
+  next();
+});
+
+const errorHandler = (err, req, res, next) => {
+  console.log("err: ", err);
+};
+
+App.use(errorHandler);
 
 App.listen(PORT, () => {
   console.log(`Server running on port:${PORT}...`);
